@@ -1,0 +1,30 @@
+{
+  "name": "myseochecker",
+  "version": "0.1.0",
+  "description": "MySEOChecker data in Codex: Search Console, rank tracking, AI search visibility and site audits, with ready SEO skills.",
+  "author": { "name": "MySEOChecker", "email": "support@myseochecker.site", "url": "https://myseochecker.site" },
+  "homepage": "https://myseochecker.site",
+  "repository": "https://github.com/tribitt/myseochecker-plugin",
+  "license": "MIT",
+  "keywords": ["seo", "search-console", "geo", "ai-search", "rank-tracking", "technical-seo"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MySEOChecker",
+    "shortDescription": "Search Console, rankings and AI search data with SEO skills",
+    "longDescription": "Connects to your MySEOChecker account: Search Console history, rank trackers, AI search mentions, site crawls, sitemap and uptime checks. The skills turn that data into a traffic drop diagnosis, quick wins, client reports, technical audits and a 90-day plan you can tick off.",
+    "developerName": "MySEOChecker",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://myseochecker.site",
+    "privacyPolicyURL": "https://myseochecker.site/privacy",
+    "termsOfServiceURL": "https://myseochecker.site/terms",
+    "defaultPrompt": [
+      "Use MySEOChecker to find out why traffic dropped on [site].",
+      "Use MySEOChecker to find quick wins in Search Console for [site]."
+    ],
+    "brandColor": "#5B8CFF",
+    "composerIcon": "./icon.png",
+    "logo": "./icon.png"
+  }
+}

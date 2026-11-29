@@ -1,0 +1,13 @@
+{
+  "name": "myseochecker",
+  "displayName": "MySEOChecker",
+  "description": "MySEOChecker connector and SEO skills: Search Console, rank tracking, AI search visibility and site audits.",
+  "version": "0.1.0",
+  "author": { "name": "MySEOChecker", "email": "support@myseochecker.site" },
+  "license": "MIT",
+  "homepage": "https://myseochecker.site",
+  "repository": "https://github.com/tribitt/myseochecker-plugin",
+  "logo": "icon.png",
+  "keywords": ["seo", "search-console", "geo", "ai-search", "rank-tracking", "technical-seo"],
+  "skills": "./skills/"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "myseochecker",
+  "description": "MySEOChecker connector and SEO skills for Claude.",
+  "owner": {
+    "name": "MySEOChecker",
+    "email": "support@myseochecker.site"
+  },
+  "plugins": [
+    {
+      "name": "myseochecker",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "MySEOChecker connector with SEO skills for Search Console, AI search visibility, rank tracking and audits."
+    }
+  ]
+}

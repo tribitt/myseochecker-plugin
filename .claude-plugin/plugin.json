@@ -1,0 +1,24 @@
+{
+  "name": "myseochecker",
+  "displayName": "MySEOChecker",
+  "version": "0.1.0",
+  "description": "MySEOChecker connector with SEO skills: traffic drops, Search Console quick wins, client reports, technical audits, AI search visibility, rank tracking, keyword research and 90-day plans.",
+  "author": {
+    "name": "MySEOChecker",
+    "email": "support@myseochecker.site",
+    "url": "https://myseochecker.site"
+  },
+  "homepage": "https://myseochecker.site",
+  "repository": "https://github.com/tribitt/myseochecker-plugin",
+  "license": "MIT",
+  "keywords": [
+    "seo",
+    "search-console",
+    "geo",
+    "ai-search",
+    "rank-tracking",
+    "technical-seo",
+    "keyword-research"
+  ],
+  "privacyPolicyUrl": "https://myseochecker.site/privacy"
+}
