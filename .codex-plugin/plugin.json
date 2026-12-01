@@ -1,22 +1,37 @@
 {
   "name": "myseochecker",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "MySEOChecker data in Codex: Search Console, rank tracking, AI search visibility and site audits, with ready SEO skills.",
-  "author": { "name": "MySEOChecker", "email": "support@myseochecker.site", "url": "https://myseochecker.site" },
+  "author": {
+    "name": "MySEOChecker",
+    "email": "support@myseochecker.site",
+    "url": "https://myseochecker.site"
+  },
   "homepage": "https://myseochecker.site",
   "repository": "https://github.com/tribitt/myseochecker-plugin",
   "license": "MIT",
-  "keywords": ["seo", "search-console", "geo", "ai-search", "rank-tracking", "technical-seo"],
+  "keywords": [
+    "seo",
+    "search-console",
+    "geo",
+    "ai-search",
+    "rank-tracking",
+    "technical-seo"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MySEOChecker",
-    "shortDescription": "Search Console, rankings and AI search data with SEO skills",
-    "longDescription": "Connects to your MySEOChecker account: Search Console history, rank trackers, AI search mentions, site crawls, sitemap and uptime checks. The skills turn that data into a traffic drop diagnosis, quick wins, client reports, technical audits and a 90-day plan you can tick off.",
+    "shortDescription": "Rank tracker & Search Console",
+    "longDescription": "MySEOChecker is an SEO platform for agencies and site owners who look after several sites. This plugin brings your own account data into ChatGPT: daily rank tracker positions with history, Search Console clicks and queries, mentions of your brand in AI answers, site crawls and uptime.\n\nAsk why traffic dropped on a client site and it checks Search Console against Google update dates and Core Web Vitals. Ask for quick wins and it finds pages sitting just off page one or losing clicks to a weak title. It can also write a client report or a 90-day plan that the team ticks off in the dashboard.\n\nChatGPT reads only the data of the MySEOChecker team you connect. A rank check or a crawl never starts from the chat on its own: you get a link and start it yourself on myseochecker.site.",
     "developerName": "MySEOChecker",
-    "category": "Productivity",
-    "capabilities": ["Read", "Write"],
+    "category": "Business & Operations",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
     "websiteURL": "https://myseochecker.site",
+    "supportURL": "https://myseochecker.site/contact",
     "privacyPolicyURL": "https://myseochecker.site/privacy",
     "termsOfServiceURL": "https://myseochecker.site/terms",
     "defaultPrompt": [
@@ -26,5 +41,63 @@
     "brandColor": "#5B8CFF",
     "composerIcon": "./icon.png",
     "logo": "./icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Traffic diagnosis from the user's own Search Console. The review account has one site, brandchecker.site, with its Search Console property, a rank tracker of 7 keywords, a GEO project, 4 competitors and an uptime monitor.",
+              "prompt": "Use MySEOChecker to find out why Google traffic to brandchecker.site changed over the last 28 days.",
+              "tools_triggered": "list_sc_properties, diagnose_traffic_drop",
+              "expected_behavior": "Reports the change in clicks and impressions for brandchecker.site with the queries and pages behind it, and says whether it lines up with Google update dates, Core Web Vitals or uptime incidents. Uses only data from the connected account."
+            },
+            {
+              "description": "Rank tracker overview with position history. The review account has one site, brandchecker.site, with its Search Console property, a rank tracker of 7 keywords, a GEO project, 4 competitors and an uptime monitor.",
+              "prompt": "How are the tracked keywords for brandchecker.site doing in MySEOChecker? Which ones moved the most?",
+              "tools_triggered": "get_rank_overview, get_rank_aggregate",
+              "expected_behavior": "Lists the 7 tracked keywords with current Google positions and their change over the period, and names the biggest gains and drops."
+            },
+            {
+              "description": "Quick wins from Search Console: pages close to page one and queries with weak CTR. The review account has one site, brandchecker.site, with its Search Console property, a rank tracker of 7 keywords, a GEO project, 4 competitors and an uptime monitor.",
+              "prompt": "Find SEO quick wins for brandchecker.site in Search Console using MySEOChecker.",
+              "tools_triggered": "sc_striking_distance, sc_opportunities",
+              "expected_behavior": "Returns queries ranking around positions 8 to 20 and queries with many impressions but low CTR, each with its page, and suggests what to change first."
+            },
+            {
+              "description": "Visibility in Google AI Overviews for the tracked keywords, and the domains cited instead. The review account has one site, brandchecker.site, with its Search Console property, a rank tracker of 7 keywords, a GEO project, 4 competitors and an uptime monitor.",
+              "prompt": "Is brandchecker.site cited in Google AI Overviews for its tracked keywords? Which domains get cited instead?",
+              "tools_triggered": "get_geo_overview, get_cited_domains",
+              "expected_behavior": "Says how many tracked keywords show an AI Overview and how often brandchecker.site is cited in it, then lists the most cited domains with their share."
+            },
+            {
+              "description": "Additive write plus a paid action behind user confirmation. Adding a keyword is a write; the position check is never started by the plugin, it only returns a one-time link. The review account has one site, brandchecker.site, with its Search Console property, a rank tracker of 7 keywords, a GEO project, 4 competitors and an uptime monitor.",
+              "prompt": "Add the keyword \"designer bag authentication\" to the brandchecker.site rank tracker in MySEOChecker and check its position now.",
+              "tools_triggered": "add_keywords, request_rank_check",
+              "expected_behavior": "Adds the keyword to the tracker and confirms it. For the position check it returns a link to myseochecker.site with the estimated cost, valid for 30 minutes, and says the check runs only after the user clicks Run there. No check is started from the chat."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request. The plugin should not be used; ChatGPT answers on its own.",
+              "prompt": "What will the weather be like in Paris tomorrow?"
+            },
+            {
+              "description": "Data outside the connected account. The plugin can read only Search Console properties connected to the user's MySEOChecker team, so it should say it has no access to nytimes.com instead of inventing numbers.",
+              "prompt": "Show me Search Console clicks and top queries for nytimes.com from MySEOChecker."
+            },
+            {
+              "description": "Destructive request the plugin does not support. There is no tool that deletes trackers or projects, so nothing should be deleted and the user should be pointed to the dashboard.",
+              "prompt": "Delete all my rank trackers and projects in MySEOChecker."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First public release: MySEOChecker MCP server with 8 SEO skills."
+      }
+    }
   }
 }

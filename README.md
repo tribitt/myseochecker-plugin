@@ -17,7 +17,7 @@ There is no local code in this plugin. It is instructions plus one connector dec
 
 ## Install
 
-You need a MySEOChecker account. The connector signs you in with OAuth the first time it is used; there is no API key to paste.
+You need a MySEOChecker account; a new one starts with a 7-day free trial (Search Console, site audits, Core Web Vitals). The connector signs you in with OAuth the first time it is used; there is no API key to paste.
 
 Claude (web, desktop, Cowork): Customize, then Plugins, then Add marketplace, and enter `tribitt/myseochecker-plugin`. Install MySEOChecker, then connect it on the Connectors tab.
 
