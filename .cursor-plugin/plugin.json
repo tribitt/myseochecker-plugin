@@ -2,7 +2,7 @@
   "name": "myseochecker",
   "displayName": "MySEOChecker",
   "description": "MySEOChecker connector and SEO skills: Search Console, rank tracking, AI search visibility and site audits.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "author": { "name": "MySEOChecker", "email": "support@myseochecker.site" },
   "license": "MIT",
   "homepage": "https://myseochecker.site",

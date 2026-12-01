@@ -1,6 +1,6 @@
 ---
 name: ai-visibility
-description: Use when the user asks how a brand or site shows up in AI search and AI assistants (ChatGPT, Claude, Gemini, Google AI Overviews), who gets cited instead, or how to get mentioned more. Typical requests: "are we visible in ChatGPT", "AI search visibility for our brand", "who do AI Overviews cite instead of us", "GEO report", "how much traffic do we get from AI assistants", "can AI bots read our site". Uses MySEOChecker GEO prompt tracking, Google AI Overview data from rank trackers, AI bot access checks and AI referral visits from Google Analytics.
+description: Use when the user asks how a brand or site shows up in AI search and AI assistants (ChatGPT, Claude, Gemini, Google AI Overviews), who gets cited instead, or how to get mentioned more. Typical requests: "are we visible in ChatGPT", "AI search visibility for our brand", "who do AI Overviews cite instead of us", "GEO report", "how much traffic do we get from AI assistants", "can AI bots read our site". Uses MySEOChecker GEO prompt tracking, Google AI Overview data from rank trackers, AI bot access checks, the AI page matrix, server logs and AI referral visits from MySEOChecker analytics or Google Analytics.
 license: MIT
 ---
 
@@ -21,8 +21,10 @@ MySEOChecker has two separate sources. Keep them apart in the answer:
 4. Call `get_cited_domains` with the same `trackerId`: which domains Google AI Overviews cite for those keywords. These are the sources to get onto (reviews, directories, forums, media) or to compete with.
 5. If the GEO project has competitors and a linked tracker, call `get_geo_competitor_visibility` with its `geoProjectId`: how often each competitor is cited in AI Overviews against the site.
 6. Call `check_ai_access` for the site: are search and AI search bots allowed in robots.txt, does a firewall block them in practice, is the text there without JavaScript, is there an llms.txt.
-7. If the user has Google Analytics connected, call `ga4_ai_referrals` with the Search Console `property_id` (from `list_sc_properties`): visits from AI assistants and the pages they land on. If the tool is missing or not connected, add a data note.
-8. Offer to add tracking prompts with `add_geo_prompt` for questions the user cares about and does not track yet. Say that each prompt is sent to the Anthropic, OpenAI and Google Gemini APIs on every run. Add only after a yes.
+7. Visits from AI assistants: call `get_site_analytics` with the site (MySEOChecker's own analytics): visits by assistant and the pages they enter on. If the site is not tracked there and the user has Google Analytics connected, call `ga4_ai_referrals` with the Search Console `property_id` (from `list_sc_properties`): visits from AI assistants and the pages they land on. If the tool is missing or not connected, add a data note.
+8. Which pages to work on: call `get_ai_matrix` with the Search Console `property_id`. It puts each page in a quadrant (clicked and cited, cited only, clicked only, neither) and, if the user ran the classifier in the dashboard, gives a verdict per page. Pages clicked in Google but never cited are the first candidates for AI-friendly answers.
+9. If `get_log_audit` has an audit of the site, quote how often AI bots actually crawl it. 0 hits can also mean the bot was not logged.
+10. Offer to add tracking prompts with `add_geo_prompt` for questions the user cares about and does not track yet. Say that each prompt is sent to the Anthropic, OpenAI and Google Gemini APIs on every run. Add only after a yes.
 
 ## Reading the numbers
 
@@ -40,5 +42,6 @@ MySEOChecker has two separate sources. Keep them apart in the answer:
 3. Google AI Overviews: keywords with an AI Overview, how often the site is cited, who is cited instead.
 4. Technical access: blocked bots or rendering problems, if any.
 5. AI referral traffic, if connected.
-6. 3 to 5 actions, each concrete (a domain to get listed on, a page to add, a robots rule to change, a prompt to track).
-7. Data notes.
+6. Pages to work on, from the AI matrix.
+7. 3 to 5 actions, each concrete (a domain to get listed on, a page to add, a robots rule to change, a prompt to track).
+8. Data notes.
