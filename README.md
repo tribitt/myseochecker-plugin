@@ -1,6 +1,6 @@
 # MySEOChecker plugin
 
-This plugin connects Claude, Codex or Cursor to your [MySEOChecker](https://myseochecker.site) account and adds eight SEO skills on top. The connector gives the assistant your Search Console history, rank trackers, AI search tracking, crawls, Sitemap Health and uptime data. The skills tell it how to use that data for common jobs, so a question like "why did traffic drop" gets the same careful answer every time.
+This plugin connects Claude, Codex or Cursor to your [MySEOChecker](https://myseochecker.site) account and adds nine SEO skills on top. The connector gives the assistant your Search Console history, rank trackers, AI search tracking, crawls, Sitemap Health and uptime data. The skills tell it how to use that data for common jobs, so a question like "why did traffic drop" gets the same careful answer every time.
 
 There is no local code in this plugin. It is instructions plus one connector declaration.
 
@@ -8,6 +8,7 @@ There is no local code in this plugin. It is instructions plus one connector dec
 
 - `traffic-drop`: why a site lost Google traffic. Period comparison, Google update dates, your own site notes, uptime, sitemap and Core Web Vitals, then the first fixes.
 - `quick-wins`: queries close to page one, low CTR against your own CTR curve, cannibalization, pages to refresh or prune.
+- `content-brief`: a copywriter brief for one query from those reports, written from the live page and the playbook behind the dashboard's Brief button.
 - `seo-report`: a client report for one site or all of them, saved in MySEOChecker so you can download DOCX or PDF or share a link.
 - `seo-plan`: a 90-day plan from the roadmap builder, saved as tasks your team ticks off; done tasks show up as notes on the traffic chart.
 - `technical-audit`: crawl issues ordered by Search Console impressions, orphan pages with link suggestions, sitemap, structured data, speed, AI bot access.
